@@ -4,6 +4,10 @@ const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SH
 function equal(a,b){if(a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(url.pathname==='/_diagnostics/admin-secret'){
+  const value=env.ADMIN_PASSWORD_HASH;
+  return json({secretPresent:typeof value==='string',length:typeof value==='string'?value.length:0,validFormat:typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)});
+ }
  let response;
  if(url.pathname.startsWith('/api/')){
   const headers=new Headers(request.headers);
