@@ -27,10 +27,5 @@
   "build": {
     "command": "node scripts/build.mjs"
   },
-  "keep_vars": true,
-  "secrets": {
-    "required": [
-      "ADMIN_PASSWORD_HASH"
-    ]
-  }
+  "keep_vars": true
 }
